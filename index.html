@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>قاموس القبطي | Ⲙⲉⲧⲣⲉⲙⲛⲭⲏⲙⲓ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Noto+Sans+Coptic&display=swap" rel="stylesheet">
+  <style>
+    /* ================= Design System Tokens ================= */
+    :root {
+      --bg: #F4F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --sf: #FFFFFF;
+      --sf-subtle: #F8F9FC;
+      --sf-muted: #EEF0F6;
+      --ink: #111424;
+      --ink-secondary: #474D66;
+      --mute: #767E99;
+      --ac: #8B1A2B;
+      --ac-hover: #731322;
+      --ac-soft: rgba(139, 26, 43, 0.08);
+      --ac-border: rgba(139, 26, 43, 0.22);
+      --ac-ink: #FFFFFF;
+      --gold: #B88322;
+      --gold-soft: rgba(184, 131, 34, 0.12);
+      --line: #E3E6F0;
+      --ok: #15803D;
+      --bad: #DC2626;
+      --bad-soft: rgba(220, 38, 38, 0.12);
+      --shadow-xs: 0 1px 2px rgba(17, 20, 36, 0.04);
+      --shadow-sm: 0 4px 12px -2px rgba(17, 20, 36, 0.06);
+      --shadow-lg: 0 20px 40px -12px rgba(17, 20, 36, 0.12);
+      --r-xl: 24px;
+      --r-lg: 18px;
+      --r-md: 12px;
+      --r-sm: 9px;
+      --container: 1120px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0B0D14;
+        --bg-glass: rgba(19, 22, 34, 0.85);
+        --sf: #131622;
+        --sf-subtle: #181C2B;
+        --sf-muted: #1E2336;
+        --ink: #F2F4FA;
+        --ink-secondary: #B0B7CE;
+        --mute: #78819E;
+        --ac: #E66C7E;
+        --ac-hover: #F08292;
+        --ac-soft: rgba(230, 108, 126, 0.13);
+        --ac-border: rgba(230, 108, 126, 0.26);
+        --ac-ink: #16090C;
+        --gold: #E4B24E;
+        --gold-soft: rgba(228, 178, 78, 0.14);
+        --line: #23283D;
+        --ok: #4ADE80;
+        --bad: #F87171;
+        --bad-soft: rgba(248, 113, 113, 0.14);
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-sm: 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0B0D14;
+      --bg-glass: rgba(19, 22, 34, 0.85);
+      --sf: #131622;
+      --sf-subtle: #181C2B;
+      --sf-muted: #1E2336;
+      --ink: #F2F4FA;
+      --ink-secondary: #B0B7CE;
+      --mute: #78819E;
+      --ac: #E66C7E;
+      --ac-hover: #F08292;
+      --ac-soft: rgba(230, 108, 126, 0.13);
+      --ac-border: rgba(230, 108, 126, 0.26);
+      --ac-ink: #16090C;
+      --gold: #E4B24E;
+      --gold-soft: rgba(228, 178, 78, 0.14);
+      --line: #23283D;
+      --ok: #4ADE80;
+      --bad: #F87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+      color-scheme: dark;
+    }
+
+    /* ================= Base ================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      font-size: clamp(0.94rem, 0.18vw + 0.9rem, 1.03rem);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 32px;
+      }
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Coptic Text: Strictly Left-to-Right & Directionally Isolated */
+    .cop {
+      font-family: "Noto Sans Coptic", "Antinoou", serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+
+    /* ================= Professional Intro Splash ================= */
+    .intro {
+      position: fixed;
+      inset: 0;
+      min-height: 100dvh;
+      z-index: 60;
+      background:
+        radial-gradient(circle at 50% 32%, var(--ac-soft), transparent 58%),
+        radial-gradient(circle at 80% 80%, var(--gold-soft), transparent 50%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .intro.off {
+      opacity: 0;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+
+    .intro-card {
+      max-width: 420px;
+      width: 100%;
+      padding: 36px 24px;
+      border-radius: var(--r-xl);
+      background: var(--sf);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .intro-emblem {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--ac-soft), var(--gold-soft));
+      border: 1px solid var(--ac-border);
+      color: var(--ac);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+
+    .intro-coptic {
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+      color: var(--ac);
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .intro h2 {
+      font-size: clamp(1.6rem, 4.5vw, 2.15rem);
+      font-weight: 900;
+      margin: 0 0 6px;
+    }
+
+    .intro p {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+      margin: 0 0 22px;
+    }
+
+    .intro-bar {
+      width: 140px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--sf-muted);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .intro-bar::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--ac), var(--gold));
+      transform-origin: right;
+      animation: splashProgress 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes splashProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .intro-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--mute);
+    }
+
+    .intro .dev {
+      position: absolute;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      font-size: 0.84rem;
+      color: var(--mute);
+    }
+
+    /* ================= Header & Responsive Navigation ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 12px clamp(16px, 3vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--ac);
+      color: var(--ac-ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px var(--ac-soft);
+    }
+
+    .brand-text h1 {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+      text-align: right;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ac);
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--line);
+      background: var(--sf);
+      color: var(--ink-secondary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .theme-btn:hover {
+      background: var(--sf-muted);
+      color: var(--ink);
+    }
+
+    .theme-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .nav-shell {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    nav button {
+      border: 0;
+      background: transparent;
+      color: var(--mute);
+      font: 600 0.75rem/1.2 "Cairo", sans-serif;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    nav button svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+
+    nav button[aria-selected="true"] {
+      color: var(--ac);
+      background: var(--ac-soft);
+    }
+
+    @media (min-width: 768px) {
+      .nav-shell {
+        position: static;
+        background: var(--sf-muted);
+        backdrop-filter: none;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 4px;
+      }
+
+      nav {
+        max-width: none;
+        gap: 4px;
+      }
+
+      nav button {
+        flex-direction: row;
+        font-size: 0.9rem;
+        padding: 8px 14px;
+        gap: 7px;
+      }
+
+      nav button svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      nav button[aria-selected="true"] {
+        background: var(--sf);
+        color: var(--ac);
+        box-shadow: var(--shadow-xs);
+      }
+    }
+
+    /* ================= Main Container & Cards ================= */
+    main {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 30px) clamp(16px, 3vw, 28px);
+    }
+
+    .card {
+      background: var(--sf);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: clamp(18px, 2.6vw, 26px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+      text-align: right;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sf-muted);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .pill.accent {
+      background: var(--ac-soft);
+      color: var(--ac);
+    }
+
+    /* ================= Inputs & Buttons ================= */
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--sf-subtle);
+      color: var(--ink);
+      font: 500 0.96rem/1.45 "Cairo", sans-serif;
+      padding: 11px 14px;
+      text-align: right;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .field.cop {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .field:focus {
+      background: var(--sf);
+      border-color: var(--ac);
+      box-shadow: 0 0 0 3px var(--ac-soft);
+    }
+
+    textarea.field {
+      min-height: clamp(135px, 24vh, 210px);
+      resize: vertical;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .btn-row.center {
+      justify-content: center;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--sf);
+      color: var(--ink);
+      font: 600 0.9rem/1.3 "Cairo", sans-serif;
+      padding: 9px 16px;
+      border-radius: var(--r-md);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    .btn:hover {
+      background: var(--sf-muted);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn.primary {
+      background: var(--ac);
+      color: var(--ac-ink);
+      border-color: var(--ac);
+    }
+
+    .btn.primary:hover {
+      background: var(--ac-hover);
+    }
+
+    .hint {
+      color: var(--mute);
+      font-size: 0.83rem;
+      margin: 12px 0 0;
+      line-height: 1.55;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .hint.center {
+      text-align: center;
+    }
+
+    /* ================= 1. Dictionary (RTL Arabic Right, LTR Coptic Left) ================= */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .dict-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      }
+      .sticky-col {
+        position: sticky;
+        top: 84px;
+      }
+    }
+
+    .word-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .word-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--r-md);
+      background: var(--sf-subtle);
+      border: 1px solid var(--line);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .word-row:hover {
+      border-color: var(--ac-border);
+      background: var(--sf);
+    }
+
+    /* Right side in RTL: Arabic Meaning & Pronunciation */
+    .word-meaning {
+      flex: 1 1 auto;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .word-meaning strong {
+      display: block;
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--ink);
+    }
+
+    .word-meaning small {
+      display: block;
+      color: var(--mute);
+      font-size: 0.85rem;
+    }
+
+    /* Left side in RTL: Coptic Word (LTR) & Actions */
+    .word-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .coptic-chip {
+      background: var(--ac-soft);
+      border: 1px solid var(--ac-border);
+      color: var(--ac);
+      padding: 6px 14px;
+      border-radius: var(--r-sm);
+      font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+      direction: ltr;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--line);
+      background: var(--sf);
+      color: var(--ink-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: var(--sf-muted);
+      color: var(--ink);
+    }
+
+    .mini-btn.del:hover {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* ================= 2. Keyboard & Transliterator ================= */
+    .kb-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .translit-panel {
+      background: var(--sf-subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 16px;
+    }
+
+    .translit-out {
+      margin-top: 10px;
+      padding: 12px 14px;
+      min-height: 52px;
+      border-radius: var(--r-md);
+      background: var(--sf);
+      border: 1px dashed var(--ac-border);
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      color: var(--ac);
+      overflow-wrap: anywhere;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(clamp(40px, 5vw, 52px), 1fr));
+      gap: 6px;
+      margin-top: 14px;
+      direction: ltr;
+    }
+
+    .keys button {
+      height: clamp(42px, 5vw, 50px);
+      border: 1px solid var(--line);
+      background: var(--sf-subtle);
+      color: var(--ink);
+      border-radius: var(--r-sm);
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-xs);
+      transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.06s;
+    }
+
+    .keys button:hover {
+      border-color: var(--ac);
+      background: var(--sf);
+    }
+
+    .keys button:active {
+      background: var(--ac);
+      color: var(--ac-ink);
+      transform: scale(0.94);
+    }
+
+    /* ================= 3. Calendar ================= */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .cal-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        align-items: start;
+      }
+    }
+
+    .date-banner {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: var(--r-lg);
+      background: linear-gradient(145deg, var(--sf-subtle), var(--ac-soft));
+      border: 1px solid var(--ac-border);
+      text-align: right;
+    }
+
+    .date-sub {
+      color: var(--mute);
+      font-size: 0.82rem;
+      margin-top: 12px;
+    }
+
+    .date-sub:first-child {
+      margin-top: 0;
+    }
+
+    .date-main {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 800;
+    }
+
+    .date-coptic {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      color: var(--ac);
+      margin-top: 4px;
+    }
+
+    .events-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--r-md);
+      background: var(--sf-subtle);
+      border: 1px solid var(--line);
+    }
+
+    /* ================= 4. Flashcards ================= */
+    .stage {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .flash {
+      min-height: clamp(250px, 42vh, 340px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, var(--ac-soft), transparent 65%), var(--sf);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .flash:hover {
+      border-color: var(--ac-border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .flash:active {
+      transform: scale(0.99);
+    }
+
+    .flash .big {
+      font-size: clamp(4.8rem, 12vw, 7.8rem);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .flash .nm {
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      font-weight: 900;
+      color: var(--ac);
+    }
+
+    .flash .sd {
+      color: var(--ink-secondary);
+      font-size: 1.05rem;
+      margin-top: 4px;
+    }
+
+    .flash .pair {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      margin-top: 14px;
+      padding: 6px 18px;
+      border-radius: var(--r-md);
+      background: var(--sf-muted);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .counter {
+      text-align: center;
+      color: var(--mute);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 14px 0;
+    }
+
+    /* ================= 5. Quiz ================= */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sf-muted);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ac), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .quiz-center {
+      text-align: center;
+    }
+
+    .quiz-center .big {
+      font-size: clamp(4.2rem, 11vw, 6.4rem);
+      line-height: 1.15;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 440px) {
+      .opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opts .btn {
+      padding: 14px 12px;
+      font-size: 1.05rem;
+      background: var(--sf-subtle);
+    }
+
+    .opts .btn.ok {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+
+    .opts .btn.no {
+      background: var(--bad);
+      color: #fff;
+      border-color: var(--bad);
+    }
+
+    .result-view {
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .result-score {
+      display: inline-block;
+      font-size: clamp(2.3rem, 5vw, 3.3rem);
+      font-weight: 900;
+      color: var(--ac);
+      background: var(--ac-soft);
+      padding: 8px 24px;
+      border-radius: var(--r-lg);
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--mute);
+      margin-top: 36px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Professional Splash Screen -->
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="ابدأ التطبيق">
+    <div class="intro-card">
+      <div class="intro-emblem cop" dir="ltr">Ⲙ</div>
+      <div class="intro-coptic cop" dir="ltr">Ⲙⲉⲧⲣⲉⲙⲛⲭⲏⲙⲓ</div>
+      <h2>قاموس القبطي</h2>
+      <p>أداتك المتكاملة للكتابة والقراءة والتقويم القبطي</p>
+      <div class="intro-bar"></div>
+      <span class="intro-cta">اضغط في أي مكان للمتابعة</span>
+    </div>
+    <div class="dev"> تطوير k&n </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon cop" dir="ltr">Ⲙ</div>
+        <div class="brand-text">
+          <h1>قاموس القبطي</h1>
+          <span class="cop" dir="ltr">Ⲙⲉⲧⲣⲉⲙ̀ⲛ̀ⲭⲏⲙⲓ</span>
+        </div>
+      </div>
+
+      <!-- Responsive Navigation -->
+      <div class="nav-shell">
+        <nav role="tablist" aria-label="أقسام التطبيق">
+          <button type="button" role="tab" aria-selected="true" data-t="dc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>القاموس</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-t="kb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+            <span>الكيبورد</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-t="cal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>التقويم</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-t="fc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg>
+            <span>بطاقات</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-t="qz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+            <span>اختبار</span>
+          </button>
+        </nav>
+      </div>
+
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل المظهر" title="تبديل الوضع الليلي والنهاري">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+
+    <!-- 1. Dictionary -->
+    <section id="dc">
+      <div class="dict-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">القاموس القبطي</h2>
+            <span class="pill accent" id="wc"></span>
+          </div>
+          <div class="input-wrap">
+            <input class="field" id="sr" placeholder="ابحث بالكلمة القبطية أو المعنى العربي أو النطق…" aria-label="بحث">
+          </div>
+          <div class="word-list" id="wl"></div>
+        </div>
+
+        <aside class="card sticky-col">
+          <div class="card-header">
+            <h2 class="card-title">إضافة كلمة جديدة</h2>
+          </div>
+          <div class="stack">
+            <input class="field cop" id="nc" dir="ltr" placeholder="الكلمة بالقبطي">
+            <input class="field" id="nm" placeholder="المعنى بالعربي">
+          </div>
+          <div class="keys" id="keys2"></div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="na">حفظ في القاموس</button>
+          </div>
+          <p class="hint">الكلمات المضافة تُحفظ محليًا على جهازك. الكلمات الأساسية مأخوذة من ألحان وصلوات شائعة.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Keyboard & Transliterator -->
+    <section id="kb" hidden>
+      <div class="kb-layout">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">لوحة الكتابة القبطية</h2>
+            <span class="pill">LTR</span>
+          </div>
+          <textarea id="ta" class="field cop" dir="ltr" placeholder="اكتب بالقبطي هنا…" aria-label="مربع الكتابة"></textarea>
+          <div class="keys" id="keys"></div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="sp">مسافة</button>
+            <button type="button" class="btn" id="bs">مسح حرف</button>
+            <button type="button" class="btn" id="cl">مسح الكل</button>
+            <button type="button" class="btn primary" id="cp">نسخ النص</button>
+          </div>
+          <p class="hint">من كيبورد الجهاز: اكتب الحرف الإنجليزي المقابل، و Shift للحرف الكبير. الحروف الخاصة بالأزرار أو بـ [ ] ; ' =</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">التحويل الصوتي من الإنجليزية</h2>
+          </div>
+          <div class="translit-panel">
+            <input class="field cop" id="en" dir="ltr" placeholder="Kirollos" aria-label="اكتب بالإنجليزي">
+            <div class="cop translit-out" id="enr" dir="ltr"></div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="mv">نقل لمربع الكتابة</button>
+            </div>
+          </div>
+          <p class="hint">تحويل صوتي للحروف (مثل كتابة الأسماء) وليس ترجمة للمعنى.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Calendar -->
+    <section id="cal" class="card" hidden>
+      <div class="cal-grid">
+        <div>
+          <div class="card-header">
+            <h2 class="card-title">التقويم القبطي</h2>
+          </div>
+          <label for="dt" class="hint" style="display:block;margin:0 0 6px">اختر تاريخًا ميلاديًا</label>
+          <input class="field" type="date" id="dt">
+          <div class="date-banner" id="cr"></div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="td">تاريخ اليوم</button>
+          </div>
+          <p class="hint">يبدأ تقويم الشهداء سنة ٢٨٤م، وتوافق رأس السنة (١ توت) ١١ أو ١٢ سبتمبر.</p>
+        </div>
+
+        <div>
+          <div class="card-header">
+            <h2 class="card-title">الأعياد والأصوام القادمة</h2>
+          </div>
+          <div class="events-stack" id="ev"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Flashcards -->
+    <section id="fc" hidden>
+      <div class="stage">
+        <div class="card flash" id="fl" tabindex="0" role="button" aria-label="اقلب البطاقة"></div>
+        <div class="counter" id="fcnt"></div>
+        <div class="btn-row center">
+          <button type="button" class="btn" id="pv">السابق</button>
+          <button type="button" class="btn" id="sh">خلط البطاقات</button>
+          <button type="button" class="btn primary" id="nx">التالي</button>
+        </div>
+        <p class="hint center">اضغط على البطاقة لإظهار اسم الحرف ونطقه التقريبي.</p>
+      </div>
+    </section>
+
+    <!-- 5. Quiz -->
+    <section id="qz" hidden>
+      <div class="stage">
+        <div class="card" id="qbox"></div>
+      </div>
+    </section>
+
+    <footer>تطوير k&n </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const chars = (str) => Array.from(str);
+      const pad = (n) => (n < 10 ? "0" : "") + n;
+      const esc = (str) => str.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      /* Theme */
+      const root = document.documentElement;
+      try {
+        const savedTheme = localStorage.getItem("coptic-theme");
+        if (savedTheme) root.setAttribute("data-theme", savedTheme);
+      } catch (_) {}
+
+      $("themeBtn").addEventListener("click", () => {
+        const isDark =
+          root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+        const next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("coptic-theme", next); } catch (_) {}
+      });
+
+      /* Data */
+      const LETTERS = [
+        ["Ⲁⲁ", "ألفا", "أ"], ["Ⲃⲃ", "فيدا", "ڤ / ب"], ["Ⲅⲅ", "جاما", "ج"], ["Ⲇⲇ", "دالدا", "د"],
+        ["Ⲉⲉ", "إي", "إ"], ["Ⲍⲍ", "زيدا", "ز"], ["Ⲏⲏ", "إيدا", "إي"], ["Ⲑⲑ", "ثيتا", "ث"],
+        ["Ⲓⲓ", "يودا", "ي"], ["Ⲕⲕ", "كابا", "ك"], ["Ⲗⲗ", "لولا", "ل"], ["Ⲙⲙ", "مي", "م"],
+        ["Ⲛⲛ", "ني", "ن"], ["Ⲝⲝ", "إكسي", "كس"], ["Ⲟⲟ", "أو", "أو"], ["Ⲡⲡ", "بي", "ب"],
+        ["Ⲣⲣ", "رو", "ر"], ["Ⲥⲥ", "سيما", "س"], ["Ⲧⲧ", "داف", "د / ت"], ["Ⲩⲩ", "إبسيلون", "إ / ي"],
+        ["Ⲫⲫ", "في", "ف"], ["Ⲭⲭ", "خي", "خ"], ["Ⲯⲯ", "إبسي", "بس"], ["Ⲱⲱ", "أوو", "أو"],
+        ["Ϣϣ", "شاي", "ش"], ["Ϥϥ", "فاي", "ف"], ["Ϧϧ", "خاي", "خ"], ["Ϩϩ", "هوري", "ه"],
+        ["Ϫϫ", "جنجا", "ج"], ["Ϭϭ", "تشيما", "تش"], ["Ϯϯ", "تي", "تي"]
+      ];
+
+      const KEY_MAP = {
+        a: "Ⲁⲁ", b: "Ⲃⲃ", g: "Ⲅⲅ", d: "Ⲇⲇ", e: "Ⲉⲉ", z: "Ⲍⲍ", h: "Ⲏⲏ", q: "Ⲑⲑ",
+        i: "Ⲓⲓ", k: "Ⲕⲕ", l: "Ⲗⲗ", m: "Ⲙⲙ", n: "Ⲛⲛ", x: "Ⲝⲝ", o: "Ⲟⲟ", p: "Ⲡⲡ",
+        r: "Ⲣⲣ", s: "Ⲥⲥ", t: "Ⲧⲧ", u: "Ⲩⲩ", f: "Ⲫⲫ", c: "Ⲭⲭ", y: "Ⲯⲯ", w: "Ⲱⲱ",
+        v: "Ϥϥ", j: "Ϫϫ", "[": "Ϣϣ", "]": "Ϧϧ", ";": "Ϩϩ", "'": "Ϭϭ", "=": "Ϯϯ"
+      };
+
+      const DICTIONARY = [
+        ["Ⲫⲛⲟⲩϯ", "إفنوتي", "الله"], ["Ⲡϭⲟⲓⲥ", "بخويس", "الرب"], ["Ⲓⲏⲥⲟⲩⲥ", "إيسوس", "يسوع"], ["Ⲡⲓⲭⲣⲓⲥⲧⲟⲥ", "بي إخرستوس", "المسيح"], ["Ⲥⲱⲧⲏⲣ", "سوتير", "مخلص"],
+        ["Ⲡⲓⲉⲓⲱⲧ", "بي يوت", "الآب"], ["Ⲡⲓϣⲏⲣⲓ", "بي شيري", "الابن"], ["Ⲡⲓⲡⲛⲉⲩⲙⲁ", "بي بنيڤما", "الروح"], ["Ⲙⲟⲛⲟⲅⲉⲛⲏⲥ", "مونوجينيس", "الابن الوحيد"],
+        ["Ⲁⲙⲏⲛ", "آمين", "آمين (ليكن)"], ["Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ", "ألليلوياه", "سبّحوا الرب"], ["Ⲕⲩⲣⲓⲉ ⲉⲗⲉⲏⲥⲟⲛ", "كيريي إليسون", "يا رب ارحم"],
+        ["Ⲁⲅⲓⲟⲥ", "أغيوس", "قدوس"], ["Ⲉⲑⲟⲩⲁⲃ", "إثؤاب", "طاهر، مقدّس"], ["Ⲁⲑⲁⲛⲁⲧⲟⲥ", "أثاناتوس", "غير مائت"], ["Ⲓⲥⲭⲩⲣⲟⲥ", "إسخيروس", "قوي"],
+        ["Ⲇⲟⲝⲁ", "دوكسا", "مجد"], ["Ⲁⲅⲁⲡⲏ", "أغابي", "محبة"], ["Ⲁⲛⲁⲥⲧⲁⲥⲓⲥ", "أناستاسيس", "قيامة"], ["Ϯⲉⲕⲕⲗⲏⲥⲓⲁ", "تي إكليسيا", "الكنيسة"],
+        ["Ⲛⲓⲭⲉⲣⲟⲩⲃⲓⲙ", "ني شيروبيم", "الشاروبيم"], ["Ⲡⲓⲗⲁⲟⲥ", "بي لاؤس", "الشعب"], ["Ϯⲫⲉ", "تي في", "السماء"], ["Ⲡⲓⲕⲁϩⲓ", "بي كاهي", "الأرض"],
+        ["Ⲟⲩⲱⲓⲛⲓ", "أوؤيني", "نور"], ["Ⲙⲱⲟⲩ", "مو", "ماء"], ["Ⲱⲓⲕ", "أويك", "خبز"], ["Ⲁⲛⲟⲕ", "أنوك", "أنا"], ["Ⲛⲑⲟⲕ", "إنثوك", "أنت"],
+        ["Ⲛⲉⲙ", "نيم", "مع، و"], ["Ⲟⲩⲟϩ", "أووه", "و"], ["Ϧⲉⲛ", "خين", "في"], ["Ⲉⲃⲟⲗ", "إيڤول", "خارج، من"],
+        ["Ⲁⲅⲅⲉⲗⲟⲥ", "أنجيلوس", "ملاك"], ["Ⲁⲣⲭⲁⲅⲅⲉⲗⲟⲥ", "أرشانجيلوس", "رئيس ملائكة"], ["Ⲡⲁⲣⲑⲉⲛⲟⲥ", "بارثينوس", "عذراء"], ["Ⲑⲉⲟⲧⲟⲕⲟⲥ", "ثيئوتوكوس", "والدة الإله"], ["Ⲙⲁⲣⲓⲁ", "ماريا", "مريم"], ["Ⲑⲉⲟⲥ", "ثيئوس", "إله"], ["Ⲡⲁⲧⲏⲣ", "باتير", "الآب (يوناني)"],
+        ["Ⲡⲉⲛⲓⲱⲧ", "بينيوت", "أبانا"], ["Ⲛⲉⲛⲓⲟϯ", "نينيوتي", "آباؤنا"], ["Ⲡⲉⲛϭⲟⲓⲥ", "بين خويس", "ربنا"], ["Ⲡⲉⲛⲛⲟⲩϯ", "بين نوتي", "إلهنا"], ["Ⲡⲉⲛⲥⲱⲧⲏⲣ", "بين سوتير", "مخلصنا"],
+        ["Ⲥⲧⲁⲩⲣⲟⲥ", "ستافروس", "صليب"], ["Ⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ", "إفانجيليون", "الإنجيل"], ["Ⲥⲟⲫⲓⲁ", "صوفيا", "حكمة"], ["Ⲡⲣⲟⲥⲭⲱⲙⲉⲛ", "بروسخومين", "لننتبه"], ["Ⲕⲁⲗⲱⲥ", "كالوس", "حسنًا"], ["Ⲁⲝⲓⲟⲥ", "أكسيوس", "مستحق"],
+        ["Ⲓⲣⲏⲛⲏ", "إيريني", "سلام"], ["Ⲭⲉⲣⲉ", "شيريه", "السلام لكِ، افرحي"], ["Ⲁⲅⲁⲑⲟⲥ", "أغاثوس", "صالح"], ["Ⲫⲓⲗⲁⲛⲑⲣⲱⲡⲟⲥ", "فيلانثروبوس", "محب البشر"], ["Ⲁⲗⲏⲑⲱⲥ", "أليثوس", "حقًا"], ["Ⲡⲁⲥⲭⲁ", "باسخا", "الفصح"],
+        ["Ⲛⲟⲙⲟⲥ", "نوموس", "ناموس، شريعة"], ["Ⲡⲣⲟⲫⲏⲧⲏⲥ", "بروفيتيس", "نبي"], ["Ⲁⲡⲟⲥⲧⲟⲗⲟⲥ", "أبوستولوس", "رسول"], ["Ⲙⲁⲑⲏⲧⲏⲥ", "ماثيتيس", "تلميذ"], ["Ⲙⲁⲣⲧⲩⲣⲟⲥ", "مارتيروس", "شهيد"],
+        ["Ⲡⲁⲧⲣⲓⲁⲣⲭⲏⲥ", "باطريارخيس", "بطريرك"], ["Ⲉⲡⲓⲥⲕⲟⲡⲟⲥ", "إبيسكوبوس", "أسقف"], ["Ⲡⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ", "بريسڤيتيروس", "قس، كاهن"], ["Ⲇⲓⲁⲕⲱⲛ", "ديأكون", "شماس"],
+        ["Ⲉⲗⲉⲏⲥⲟⲛ ⲏⲙⲁⲥ", "إليسون إيماس", "ارحمنا"], ["Ⲛⲁⲓ ⲛⲁⲛ", "ناي نان", "ارحمنا"], ["Ⲣⲁⲛ", "ران", "اسم"], ["Ϣⲗⲏⲗ", "شليل", "صلاة، يصلّي"], ["Ⲙⲉⲛⲣⲓⲧ", "مينريت", "حبيب، محبوب"],
+        ["Ⲁⲛⲟⲛ", "أنون", "نحن"], ["Ⲛⲑⲱⲧⲉⲛ", "إنثوتين", "أنتم"], ["Ⲛⲑⲟϥ", "إنثوف", "هو"], ["Ⲛⲑⲟⲥ", "إنثوس", "هي"], ["Ⲛⲑⲱⲟⲩ", "إنثوؤ", "هم"],
+        ["Ⲫⲁⲓ", "فاي", "هذا"], ["Ⲑⲁⲓ", "ثاي", "هذه"], ["Ⲉⲑⲃⲉ", "إثڤي", "لأجل"], ["Ⲉϧⲟⲩⲛ", "إخون", "إلى الداخل"], ["Ⲟⲛ", "أون", "أيضًا"], ["Ⲉϣⲱⲡ", "إشوب", "إذا"], ["Ⲙⲏ", "مي", "هل"], ["Ϩⲱⲥ", "هوس", "مثل"], ["Ⲉϫⲉⲛ", "إجين", "على"],
+        ["Ⲟⲩⲁⲓ", "أوآي", "واحد (١)"], ["Ⲥⲛⲁⲩ", "سناو", "اثنان (٢)"], ["Ϣⲟⲙⲧ", "شومت", "ثلاثة (٣)"], ["Ϥⲧⲟⲩ", "فتو", "أربعة (٤)"], ["Ϯⲟⲩ", "تيو", "خمسة (٥)"], ["Ⲥⲟⲟⲩ", "سو", "ستة (٦)"], ["Ϣⲁϣϥ", "شاشف", "سبعة (٧)"], ["Ϣⲙⲟⲩⲛ", "شمون", "ثمانية (٨)"], ["Ⲯⲓⲧ", "بسيت", "تسعة (٩)"],
+        ["Ⲫⲓⲟⲙ", "فيوم", "البحر"], ["Ⲣⲏ", "ري", "الشمس"], ["Ⲓⲟϩ", "يوه", "القمر"], ["Ⲥⲓⲟⲩ", "سيو", "نجمة"], ["Ⲧⲱⲟⲩ", "طو", "جبل"], ["Ⲓⲁⲣⲟ", "يارو", "نهر"],
+        ["Ⲣⲟ", "رو", "فم"], ["Ⲃⲁⲗ", "فال", "عين"], ["Ϩⲏⲧ", "هيت", "قلب"], ["Ϫⲓϫ", "جيج", "يد"], ["Ⲣⲁⲧ", "رات", "رِجل"],
+        ["Ⲓⲱⲧ", "يوت", "أب"], ["Ⲙⲁⲩ", "ماو", "أم"], ["Ⲥⲟⲛ", "سون", "أخ"], ["Ⲥⲱⲛⲓ", "سوني", "أخت"], ["Ⲣⲱⲙⲓ", "رومي", "رجل، إنسان"], ["Ⲁⲗⲟⲩ", "ألو", "طفل"], ["Ϣⲉⲣⲓ", "شيري", "ابنة"],
+        ["Ⲥⲱⲧⲉⲙ", "سوتيم", "يسمع"], ["Ⲛⲁⲩ", "ناو", "ينظر، يرى"], ["Ⲟⲩⲱⲙ", "أوؤم", "يأكل"], ["Ⲥⲱ", "سو", "يشرب"]
+      ];
+
+      const TRANSLIT_RULES = [
+        ["sh", "ϣ"], ["th", "ⲑ"], ["ph", "ⲫ"], ["kh", "ⲭ"], ["ch", "ϭ"],
+        ["ou", "ⲟⲩ"], ["oo", "ⲟⲩ"], ["ee", "ⲏ"], ["ps", "ⲯ"], ["ck", "ⲕ"],
+        ["a", "ⲁ"], ["b", "ⲃ"], ["c", "ⲕ"], ["d", "ⲇ"], ["e", "ⲉ"], ["f", "ϥ"],
+        ["g", "ⲅ"], ["h", "ϩ"], ["i", "ⲓ"], ["j", "ϫ"], ["k", "ⲕ"], ["l", "ⲗ"],
+        ["m", "ⲙ"], ["n", "ⲛ"], ["o", "ⲟ"], ["p", "ⲡ"], ["q", "ⲕ"], ["r", "ⲣ"],
+        ["s", "ⲥ"], ["t", "ⲧ"], ["u", "ⲩ"], ["v", "ⲃ"], ["w", "ⲟⲩ"], ["x", "ⲝ"],
+        ["y", "ⲓ"], ["z", "ⲍ"]
+      ];
+
+      const COPTIC_MONTHS_AR = ["توت", "بابه", "هاتور", "كيهك", "طوبة", "أمشير", "برمهات", "برمودة", "بشنس", "بؤونة", "أبيب", "مسرى", "النسيء"];
+      const COPTIC_MONTHS_COP = ["Ⲑⲱⲟⲩⲧ", "Ⲡⲁⲱⲡⲓ", "Ϩⲁⲑⲟⲣ", "Ⲕⲟⲓⲁϩⲕ", "Ⲧⲱⲃⲓ", "Ⲙⲉϣⲓⲣ", "Ⲡⲁⲣⲉⲙϩⲁⲧ", "Ⲫⲁⲣⲙⲟⲩϯ", "Ⲡⲁϣⲁⲛⲥ", "Ⲡⲁⲱⲛⲓ", "Ⲉⲡⲏⲡ", "Ⲙⲉⲥⲱⲣⲓ", "Ⲡⲓⲕⲟⲩϫⲓ"];
+      const GREG_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+      const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+      const FIXED_FEASTS = [
+        [1, 1, "عيد النيروز (رأس السنة القبطية)"], [1, 17, "عيد الصليب المجيد"],
+        [3, 25, "بداية صوم الميلاد"], [4, 29, "عيد الميلاد المجيد"],
+        [5, 11, "عيد الغطاس"], [5, 13, "عرس قانا الجليل"],
+        [6, 8, "دخول المسيح الهيكل"], [7, 29, "عيد البشارة"],
+        [9, 24, "دخول المسيح أرض مصر"], [11, 5, "عيد الرسل"],
+        [12, 1, "بداية صوم العذراء"], [12, 13, "عيد التجلي"],
+        [12, 16, "صعود جسد العذراء"]
+      ];
+
+      const MOVABLE_FEASTS = [
+        [-69, "بداية صوم يونان"], [-55, "بداية الصوم الكبير"],
+        [-7, "أحد الشعانين"], [-2, "الجمعة العظيمة"],
+        [0, "عيد القيامة المجيد"], [39, "عيد الصعود"],
+        [49, "عيد العنصرة (الخمسين)"], [50, "بداية صوم الرسل"]
+      ];
+
+      /* Intro */
+      const intro = $("intro");
+      function hideIntro() {
+        if (intro.hidden) return;
+        intro.classList.add("off");
+        setTimeout(() => { intro.hidden = true; }, 450);
+      }
+      intro.addEventListener("click", hideIntro);
+      intro.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hideIntro(); }
+      });
+      setTimeout(hideIntro, 2400);
+
+      /* Tabs */
+      const SECTIONS = ["kb", "dc", "cal", "fc", "qz"];
+      let quizActive = false;
+
+      document.querySelectorAll("nav button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          SECTIONS.forEach((id) => { $(id).hidden = id !== btn.dataset.t; });
+          if (btn.dataset.t === "qz" && !quizActive) startQuiz();
+        });
+      });
+
+      /* Keyboard */
+      const textArea = $("ta");
+      const newCopticInput = $("nc");
+
+      function insertText(str, target = textArea) {
+        const start = target.selectionStart;
+        const end = target.selectionEnd;
+        target.setRangeText(str, start, end, "end");
+        target.focus();
+      }
+
+      const keyboardMarkup = LETTERS.map(([pair, name]) => {
+        const [upper, lower] = chars(pair);
+        return (
+          `<button type="button" class="cop" dir="ltr" data-c="${lower}" title="${name}">${lower}</button>` +
+          `<button type="button" class="cop" dir="ltr" data-c="${upper}" title="${name}">${upper}</button>`
+        );
+      }).join("");
+
+      function bindVirtualKeyboard(container, target) {
+        container.innerHTML = keyboardMarkup;
+        container.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-c]");
+          if (btn) insertText(btn.dataset.c, target);
+        });
+      }
+
+      bindVirtualKeyboard($("keys"), textArea);
+      bindVirtualKeyboard($("keys2"), newCopticInput);
+
+      $("sp").addEventListener("click", () => insertText(" "));
+      $("bs").addEventListener("click", () => {
+        const start = textArea.selectionStart;
+        const end = textArea.selectionEnd;
+        if (start === end && start > 0) textArea.setSelectionRange(start - 1, end);
+        textArea.setRangeText("", textArea.selectionStart, textArea.selectionEnd, "end");
+        textArea.focus();
+      });
+      $("cl").addEventListener("click", () => { textArea.value = ""; textArea.focus(); });
+      $("cp").addEventListener("click", () => {
+        const btn = $("cp");
+        const notify = () => {
+          btn.textContent = "تم النسخ ✓";
+          setTimeout(() => { btn.textContent = "نسخ النص"; }, 1500);
+        };
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(textArea.value).then(notify).catch(() => fallbackCopy(notify));
+        } else {
+          fallbackCopy(notify);
+        }
+      });
+
+      function fallbackCopy(callback) {
+        textArea.select();
+        try { document.execCommand("copy"); callback(); } catch (_) {}
+      }
+
+      [textArea, newCopticInput].forEach((input) => {
+        input.addEventListener("keydown", (e) => {
+          if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+          const lowerKey = e.key.toLowerCase();
+          const mapped = KEY_MAP[lowerKey];
+          if (!mapped) return;
+          e.preventDefault();
+          const [upper, lower] = chars(mapped);
+          const isUpper = e.key !== lowerKey || (e.shiftKey && /[a-z]/i.test(e.key));
+          insertText(isUpper ? upper : lower, input);
+        });
+      });
+
+      function toUpperCoptic(glyph) {
+        const first = chars(glyph)[0];
+        for (const [pair] of LETTERS) {
+          const [upper, lower] = chars(pair);
+          if (lower === first) return upper + chars(glyph).slice(1).join("");
+        }
+        return glyph;
+      }
+
+      function transliterate(text) {
+        const src = text.toLowerCase();
+        let out = "";
+        let capitalize = true;
+        let i = 0;
+
+        while (i < src.length) {
+          let glyph = null;
+          let step = 1;
+
+          if (src[i] === "c" && "eiy".includes(src[i + 1] || "~")) {
+            glyph = "ⲥ";
+          } else {
+            for (const [latin, coptic] of TRANSLIT_RULES) {
+              if (src.startsWith(latin, i)) {
+                glyph = coptic;
+                step = latin.length;
+                break;
+              }
+            }
+          }
+
+          if (glyph) {
+            out += capitalize ? toUpperCoptic(glyph) : glyph;
+            capitalize = false;
+          } else {
+            out += src[i];
+            capitalize = /[\s\-]/.test(src[i]);
+          }
+          i += step;
+        }
+        return out;
+      }
+
+      $("en").addEventListener("input", function () { $("enr").textContent = transliterate(this.value); });
+      $("mv").addEventListener("click", () => {
+        const result = $("enr").textContent;
+        if (result) insertText(result, textArea);
+      });
+
+      /* Dictionary */
+      let userWords = [];
+      try { userWords = JSON.parse(localStorage.getItem("cw") || "[]"); } catch (_) { userWords = []; }
+
+      function saveUserWords() {
+        try { localStorage.setItem("cw", JSON.stringify(userWords)); } catch (_) {}
+      }
+
+      function renderDictionary() {
+        const query = $("sr").value.trim().toLowerCase();
+        const combined = [
+          ...DICTIONARY.map(([c, p, m]) => ({ c, p, m, userIdx: -1 })),
+          ...userWords.map((w, idx) => ({ c: w.c, p: "", m: w.m, userIdx: idx }))
+        ];
+
+        const filtered = combined.filter(
+          (w) => !query || `${w.c} ${w.p} ${w.m}`.toLowerCase().includes(query)
+        );
+
+        $("wl").innerHTML = filtered.length
+          ? filtered.map((w) => (
+              `<div class="word-row">` +
+                `<div class="word-meaning"><strong>${esc(w.m)}</strong>${w.p ? `<small>${esc(w.p)}</small>` : ""}</div>` +
+                `<div class="word-actions">` +
+                  `<span class="coptic-chip cop" dir="ltr">${esc(w.c)}</span>` +
+                  `<button type="button" class="mini-btn" data-copy="${esc(w.c)}" title="نسخ الكلمة" aria-label="نسخ الكلمة">⧉</button>` +
+                  `${w.userIdx > -1 ? `<button type="button" class="mini-btn del" data-u="${w.userIdx}" title="حذف" aria-label="حذف">✕</button>` : ""}` +
+                `</div>` +
+              `</div>`
+            )).join("")
+          : `<p class="hint center">لا توجد كلمات مطابقة. يمكنك إضافتها من القائمة الجانبية.</p>`;
+
+        $("wc").textContent = `${filtered.length} كلمة`;
+      }
+
+      $("sr").addEventListener("input", renderDictionary);
+      $("wl").addEventListener("click", (e) => {
+        const delBtn = e.target.closest("button[data-u]");
+        if (delBtn) {
+          userWords.splice(Number(delBtn.dataset.u), 1);
+          saveUserWords();
+          renderDictionary();
+          return;
+        }
+        const copyBtn = e.target.closest("button[data-copy]");
+        if (copyBtn && navigator.clipboard) {
+          navigator.clipboard.writeText(copyBtn.dataset.copy).then(() => {
+            copyBtn.textContent = "✓";
+            setTimeout(() => { copyBtn.textContent = "⧉"; }, 1100);
+          }).catch(() => {});
+        }
+      });
+
+      $("na").addEventListener("click", () => {
+        const c = newCopticInput.value.trim();
+        const m = $("nm").value.trim();
+        if (!c || !m) return;
+        userWords.push({ c, m });
+        saveUserWords();
+        newCopticInput.value = "";
+        $("nm").value = "";
+        renderDictionary();
+      });
+
+      renderDictionary();
+
+      /* Calendar */
+      const DAY_MS = 864e5;
+      const copticEpochDays = (y, m, d) => 103604 + 365 * (y - 1) + Math.floor(y / 4) + 30 * (m - 1) + d;
+
+      function julianEasterUTC(y) {
+        const a = y % 4, b = y % 7, c = y % 19;
+        const d = (19 * c + 15) % 30;
+        const e = (2 * a + 4 * b - d + 34) % 7;
+        const t = d + e + 114;
+        return Date.UTC(y, Math.floor(t / 31) - 1, (t % 31) + 14);
+      }
+
+      function renderEvents(y, m, d, copticYear) {
+        const todayUTC = Date.UTC(y, m, d);
+        const events = [];
+
+        for (let cy = copticYear - 1; cy <= copticYear + 1; cy++) {
+          FIXED_FEASTS.forEach(([cm, cd, title]) => {
+            events.push([(copticEpochDays(cy, cm, cd) - 719163) * DAY_MS, title]);
+          });
+        }
+
+        for (let gy = y; gy <= y + 1; gy++) {
+          const easter = julianEasterUTC(gy);
+          MOVABLE_FEASTS.forEach(([offset, title]) => {
+            events.push([easter + offset * DAY_MS, title]);
+          });
+        }
+
+        const upcoming = events
+          .filter(([ts]) => ts >= todayUTC)
+          .sort((a, b) => a[0] - b[0])
+          .slice(0, 8);
+
+        $("ev").innerHTML = upcoming.map(([ts, title]) => {
+          const diff = Math.round((ts - todayUTC) / DAY_MS);
+          const dt = new Date(ts);
+          return (
+            `<div class="event-row">` +
+              `<div class="word-meaning"><strong>${title}</strong><small>${dt.getUTCDate()} ${GREG_MONTHS[dt.getUTCMonth()]} ${dt.getUTCFullYear()}</small></div>` +
+              `<span class="pill ${diff === 0 ? "accent" : ""}">${diff ? `بعد ${diff} يوم` : "اليوم"}</span>` +
+            `</div>`
+          );
+        }).join("");
+      }
+
+      function renderCalendar(y, m, d) {
+        const daysSinceEpoch = Math.floor(Date.UTC(y, m, d) / DAY_MS) + 719163;
+        const cy = Math.floor((4 * (daysSinceEpoch - 103605) + 1463) / 1461);
+        const cm = Math.floor((daysSinceEpoch - copticEpochDays(cy, 1, 1)) / 30) + 1;
+        const cd = daysSinceEpoch + 1 - copticEpochDays(cy, cm, 1);
+        const weekday = new Date(Date.UTC(y, m, d)).getUTCDay();
+
+        $("cr").innerHTML =
+          `<div class="date-sub">التاريخ الميلادي</div>` +
+          `<div class="date-main">${WEEKDAYS[weekday]} ${d} ${GREG_MONTHS[m]} ${y}</div>` +
+          `<div class="date-sub">التقويم القبطي (للشهداء)</div>` +
+          `<div class="date-main">${cd} ${COPTIC_MONTHS_AR[cm - 1]} ${cy} ش</div>` +
+          `<div class="cop date-coptic" dir="ltr">${cd} ${COPTIC_MONTHS_COP[cm - 1]}</div>`;
+
+        renderEvents(y, m, d, cy);
+      }
+
+      function setToday() {
+        const now = new Date();
+        $("dt").value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        renderCalendar(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      $("dt").addEventListener("change", function () {
+        const parts = this.value.split("-");
+        if (parts.length === 3) renderCalendar(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      });
+      $("td").addEventListener("click", setToday);
+      setToday();
+
+      /* Flashcards */
+      let deck = LETTERS.slice();
+      let cardIndex = 0;
+      let isFlipped = false;
+
+      function renderCard() {
+        const [pair, name, sound] = deck[cardIndex];
+        const [upper, lower] = chars(pair);
+        $("fl").innerHTML = isFlipped
+          ? `<div class="nm">${name}</div><div class="sd">النطق: ${sound}</div><div class="cop pair" dir="ltr">${upper} ${lower}</div>`
+          : `<div class="big cop" dir="ltr">${upper}</div><div class="sd">اضغط لقلب البطاقة</div>`;
+        $("fcnt").textContent = `${cardIndex + 1} من ${deck.length}`;
+      }
+
+      function stepCard(delta) {
+        cardIndex = (cardIndex + delta + deck.length) % deck.length;
+        isFlipped = false;
+        renderCard();
+      }
+
+      const toggleFlip = () => { isFlipped = !isFlipped; renderCard(); };
+      $("fl").addEventListener("click", toggleFlip);
+      $("fl").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); }
+      });
+      $("nx").addEventListener("click", () => stepCard(1));
+      $("pv").addEventListener("click", () => stepCard(-1));
+      $("sh").addEventListener("click", () => { deck = shuffle(LETTERS); cardIndex = 0; isFlipped = false; renderCard(); });
+      renderCard();
+
+      /* Quiz */
+      let quizQuestions = [], questionIndex = 0, score = 0, questionAnswered = false;
+
+      function startQuiz() {
+        quizActive = true;
+        quizQuestions = shuffle(LETTERS).slice(0, 10);
+        questionIndex = 0;
+        score = 0;
+        questionAnswered = false;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const box = $("qbox");
+        if (questionIndex >= quizQuestions.length) {
+          quizActive = false;
+          const feedback =
+            score >= 9 ? "ممتاز! أنت حافظ الحروف." :
+            score >= 6 ? "كويس جدًا، كمّل مراجعة بالبطاقات." :
+                         "ابدأ بالبطاقات وارجع جرّب تاني.";
+
+          box.innerHTML =
+            `<div class="result-view">` +
+              `<div class="result-score">${score} / ${quizQuestions.length}</div>` +
+              `<p>${feedback}</p>` +
+              `<button type="button" class="btn primary" id="again">اختبار جديد</button>` +
+            `</div>`;
+          $("again").addEventListener("click", startQuiz);
+          return;
+        }
+
+        const current = quizQuestions[questionIndex];
+        const distractors = shuffle(LETTERS.filter((item) => item !== current)).slice(0, 3);
+        const options = shuffle([...distractors, current]);
+        const progress = ((questionIndex + 1) / quizQuestions.length) * 100;
+
+        box.innerHTML =
+          `<div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>` +
+          `<div class="quiz-center">` +
+            `<span class="pill">سؤال ${questionIndex + 1} من ${quizQuestions.length}</span>` +
+            `<div class="big cop" dir="ltr">${chars(current[0])[0]}</div>` +
+            `<div>ما اسم هذا الحرف؟</div>` +
+          `</div>` +
+          `<div class="opts">` +
+            options.map((opt) => `<button type="button" class="btn" data-n="${opt[1]}">${opt[1]}</button>`).join("") +
+          `</div>`;
+
+        questionAnswered = false;
+        box.querySelectorAll(".opts .btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (questionAnswered) return;
+            questionAnswered = true;
+            const isCorrect = btn.dataset.n === current[1];
+            if (isCorrect) score++;
+            btn.classList.add(isCorrect ? "ok" : "no");
+            if (!isCorrect) {
+              box.querySelectorAll(".opts .btn").forEach((other) => {
+                if (other.dataset.n === current[1]) other.classList.add("ok");
+              });
+            }
+            setTimeout(() => { questionIndex++; renderQuestion(); }, 900);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
